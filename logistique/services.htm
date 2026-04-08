@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services Logistiques – MonResPro</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #2d2d2d;
+      background: #f5f7fa;
+      line-height: 1.6;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: #003366;
+      color: #fff;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,.25);
+    }
+
+    header .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: .5px;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    header .logo span { color: #f0a500; }
+
+    nav a {
+      color: #cce0ff;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: .95rem;
+      transition: color .2s;
+    }
+
+    nav a:hover, nav a.active { color: #fff; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #003366 0%, #0055a4 60%, #0077cc 100%);
+      color: #fff;
+      text-align: center;
+      padding: 5rem 2rem 4rem;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      margin-bottom: 1rem;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      max-width: 640px;
+      margin: 0 auto 2rem;
+      opacity: .9;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: #f0a500;
+      color: #003366;
+      font-weight: 700;
+      padding: .85rem 2.2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: background .2s, transform .15s;
+    }
+
+    .btn-primary:hover { background: #d4920a; transform: translateY(-2px); }
+
+    /* ── SECTION TITLES ── */
+    .section { padding: 4rem 2rem; max-width: 1100px; margin: 0 auto; }
+
+    .section-title {
+      font-size: 1.8rem;
+      color: #003366;
+      margin-bottom: .5rem;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #555;
+      margin-bottom: 3rem;
+      font-size: 1rem;
+    }
+
+    /* ── SERVICES GRID ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 2rem 1.75rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,.08);
+      border-top: 4px solid #0055a4;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+
+    .card-icon {
+      font-size: 2.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      color: #003366;
+      margin-bottom: .5rem;
+    }
+
+    .card p { color: #555; font-size: .95rem; }
+
+    /* ── OFFRES TABLE ── */
+    .offers-section { background: #fff; padding: 4rem 2rem; }
+
+    .offers-inner { max-width: 1100px; margin: 0 auto; }
+
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .offer-card {
+      border: 1px solid #dde3ed;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow .2s;
+    }
+
+    .offer-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,.1); }
+
+    .offer-card.featured { border-color: #0055a4; }
+
+    .offer-header {
+      background: #f0f4fa;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .offer-card.featured .offer-header { background: #0055a4; color: #fff; }
+
+    .offer-header h3 { font-size: 1.2rem; margin-bottom: .25rem; }
+
+    .offer-header .badge {
+      display: inline-block;
+      background: #f0a500;
+      color: #003366;
+      font-size: .75rem;
+      font-weight: 700;
+      padding: .2rem .6rem;
+      border-radius: 20px;
+      margin-top: .5rem;
+    }
+
+    .offer-body { padding: 1.5rem; flex: 1; }
+
+    .offer-body ul { list-style: none; }
+
+    .offer-body ul li {
+      padding: .4rem 0;
+      font-size: .92rem;
+      color: #444;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      align-items: flex-start;
+      gap: .5rem;
+    }
+
+    .offer-body ul li::before {
+      content: '✓';
+      color: #0055a4;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .offer-footer {
+      padding: 1rem 1.5rem 1.5rem;
+      text-align: center;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      border: 2px solid #0055a4;
+      color: #0055a4;
+      font-weight: 700;
+      padding: .6rem 1.6rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: .9rem;
+      transition: background .2s, color .2s;
+    }
+
+    .btn-outline:hover { background: #0055a4; color: #fff; }
+
+    .offer-card.featured .btn-outline {
+      background: #f0a500;
+      border-color: #f0a500;
+      color: #003366;
+    }
+
+    .offer-card.featured .btn-outline:hover { background: #d4920a; border-color: #d4920a; }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: linear-gradient(90deg, #003366, #0055a4);
+      color: #fff;
+      text-align: center;
+      padding: 3.5rem 2rem;
+    }
+
+    .cta-band h2 { font-size: 1.8rem; margin-bottom: .75rem; }
+    .cta-band p { opacity: .85; margin-bottom: 1.75rem; max-width: 580px; margin-inline: auto; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #001f40;
+      color: #8aa3be;
+      text-align: center;
+      padding: 1.5rem 2rem;
+      font-size: .85rem;
+    }
+
+    footer a { color: #aac4de; text-decoration: none; }
+    footer a:hover { color: #fff; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.7rem; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <a href="/index.htm" class="logo">MonRes<span>Pro</span> Logistique</a>
+    <nav>
+      <a href="/index.htm">Accueil</a>
+      <a href="services.htm" class="active">Services</a>
+      <a href="contact.htm">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Nos Services &amp; Offres Logistiques</h1>
+    <p>Des solutions de transport et de gestion des stocks adaptées aux besoins de votre entreprise, de la PME à la grande enseigne.</p>
+    <a href="contact.htm" class="btn-primary">Demander un devis gratuit</a>
+  </section>
+
+  <!-- SERVICES -->
+  <div class="section">
+    <h2 class="section-title">Ce que nous proposons</h2>
+    <p class="section-subtitle">Une gamme complète de services logistiques pour optimiser votre chaîne d'approvisionnement.</p>
+
+    <div class="services-grid">
+
+      <div class="card">
+        <div class="card-icon">🚚</div>
+        <h3>Transport &amp; Livraison</h3>
+        <p>Livraison nationale et internationale avec suivi en temps réel. Flotte dédiée ou mutualisée selon vos volumes.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🏭</div>
+        <h3>Stockage &amp; Entreposage</h3>
+        <p>Entrepôts sécurisés et climatisés, gestion des entrées/sorties, inventaires automatisés et traçabilité complète.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">📦</div>
+        <h3>Préparation de commandes</h3>
+        <p>Picking, emballage, étiquetage et expédition depuis nos plateformes logistiques. Délais garantis.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🔄</div>
+        <h3>Logistique inverse</h3>
+        <p>Gestion des retours clients, reconditionnement et remise en stock. Réduction des coûts et impact environnemental.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>Pilotage &amp; Reporting</h3>
+        <p>Tableau de bord en ligne, indicateurs de performance (KPIs) et rapports personnalisés pour piloter votre activité.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🌱</div>
+        <h3>Logistique verte</h3>
+        <p>Solutions bas-carbone : véhicules électriques, optimisation des tournées, emballages recyclables et bilan CO₂.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- OFFRES -->
+  <section class="offers-section">
+    <div class="offers-inner">
+      <h2 class="section-title">Nos Offres</h2>
+      <p class="section-subtitle">Choisissez la formule qui correspond à votre volume d'activité et vos exigences.</p>
+
+      <div class="offers-grid">
+
+        <!-- Essentiel -->
+        <div class="offer-card">
+          <div class="offer-header">
+            <h3>Essentiel</h3>
+            <p style="font-size:.85rem;margin-top:.25rem;color:#555;">Pour démarrer</p>
+          </div>
+          <div class="offer-body">
+            <ul>
+              <li>Jusqu'à 200 colis / mois</li>
+              <li>Stockage jusqu'à 50 m²</li>
+              <li>Livraison J+2 France métropolitaine</li>
+              <li>Suivi en ligne basique</li>
+              <li>Support par e-mail</li>
+            </ul>
+          </div>
+          <div class="offer-footer">
+            <a href="contact.htm" class="btn-outline">Nous contacter</a>
+          </div>
+        </div>
+
+        <!-- Business (featured) -->
+        <div class="offer-card featured">
+          <div class="offer-header">
+            <h3>Business</h3>
+            <span class="badge">Le plus populaire</span>
+          </div>
+          <div class="offer-body">
+            <ul>
+              <li>Jusqu'à 1 000 colis / mois</li>
+              <li>Stockage jusqu'à 200 m²</li>
+              <li>Livraison J+1 France métropolitaine</li>
+              <li>Suivi en temps réel &amp; alertes SMS</li>
+              <li>Préparation de commandes incluse</li>
+              <li>Support téléphonique prioritaire</li>
+            </ul>
+          </div>
+          <div class="offer-footer">
+            <a href="contact.htm" class="btn-outline">Demander un devis</a>
+          </div>
+        </div>
+
+        <!-- Entreprise -->
+        <div class="offer-card">
+          <div class="offer-header">
+            <h3>Entreprise</h3>
+            <p style="font-size:.85rem;margin-top:.25rem;color:#555;">Sur mesure</p>
+          </div>
+          <div class="offer-body">
+            <ul>
+              <li>Volume illimité</li>
+              <li>Stockage dédié sur mesure</li>
+              <li>Livraison express J+0 / J+1</li>
+              <li>Tableau de bord &amp; API intégration</li>
+              <li>Logistique inverse complète</li>
+              <li>Account manager dédié</li>
+              <li>SLA garanti contractuellement</li>
+            </ul>
+          </div>
+          <div class="offer-footer">
+            <a href="contact.htm" class="btn-outline">Nous contacter</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <h2>Prêt à optimiser votre logistique ?</h2>
+    <p>Contactez notre équipe pour une étude personnalisée et un devis sans engagement.</p>
+    <a href="contact.htm" class="btn-primary">Parler à un expert</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 MonResPro – <a href="https://logistique.monrespro.com">logistique.monrespro.com</a> &nbsp;|&nbsp; <a href="/mentions-legales.htm">Mentions légales</a></p>
+  </footer>
+
+</body>
+</html>
